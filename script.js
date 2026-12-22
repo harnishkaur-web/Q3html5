@@ -198,12 +198,17 @@
     if(id==='s4')syncLane();
     clearIdle();
   }
+  function drawDots(){
+    var d=$('dots');d.textContent='';
+    for(var k=0;k<total;k++){var x=document.createElement('i');if(k===i)x.className='on';else if(k<i)x.className='done';d.appendChild(x)}
+  }
   function show(n,push){
     i=Math.max(0,Math.min(total-1,n));
     slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
     back.disabled=i===0;
     next.textContent=i===total-1?'Start over':'Next';
     pos.textContent=(i+1)+' / '+total;
+    drawDots();
     fill.style.width=((i+1)/total*100)+'%';
     onEnter(slides[i].id);
     window.scrollTo(0,0);
@@ -244,6 +249,18 @@
       });
     });
     pick(0);
+  });
+
+  /* ---------- flip cards and quick check ---------- */
+  document.querySelectorAll('.flip').forEach(function(f){
+    f.addEventListener('click',function(){f.setAttribute('aria-pressed',f.getAttribute('aria-pressed')==='true'?'false':'true')});
+  });
+  document.querySelectorAll('.qc').forEach(function(q){
+    var ans=parseInt(q.getAttribute('data-ans'),10),fb=q.querySelector('.fbk'),bs=[].slice.call(q.querySelectorAll('.opt'));
+    bs.forEach(function(b,k){b.addEventListener('click',function(){
+      if(k===ans){b.classList.add('right');fb.textContent='Yes. The name sounds official but is not in your note, so it is an invented source.';fb.style.color='var(--green)';bs.forEach(function(x){x.disabled=true});}
+      else{b.classList.add('wrong');fb.textContent='Not quite. Look again: did you give the AI that name?';fb.style.color='var(--red)';}
+    })});
   });
 
   /* ---------- lane ---------- */
@@ -470,13 +487,17 @@
     var box=$('resBox');box.textContent='';
     var met=S.cl.filter(function(s){return s.met}).length;
     var m=el('div','mast'+(met===4?' done':''));
+    var tro=el('span','tro');tro.innerHTML='<svg class="ic"><use href="#i-trophy"/></svg>';m.appendChild(tro);
+    var mt=el('div');
     if(met===4){
-      m.appendChild(el('p','big','Mastery reached'));
-      m.appendChild(el('p','','You met all 4 clusters. Mapped criteria: PC 1.1 to 1.5, PC 2.1 to 2.5.'));
+      mt.appendChild(el('p','big','Mastery reached'));
+      mt.appendChild(el('p','','You met all 4 clusters. Mapped criteria: PC 1.1 to 1.5, PC 2.1 to 2.5.'));
     }else{
-      m.appendChild(el('p','big','Not yet: '+met+' of 4 clusters met'));
-      m.appendChild(el('p','','Mastery needs all 4 clusters. Retry each unmet cluster once with a changed example. Mapped criteria: PC 1.1 to 1.5, PC 2.1 to 2.5.'));
+      mt.appendChild(el('p','big','Not yet: '+met+' of 4 clusters met'));
+      mt.appendChild(el('p','','Mastery needs all 4 clusters. Retry each unmet cluster once with a changed example. Mapped criteria: PC 1.1 to 1.5, PC 2.1 to 2.5.'));
     }
+    var mv=el('div','meter');S.cl.forEach(function(s){mv.appendChild(el('i',s.met?'on':''))});mt.appendChild(mv);
+    m.appendChild(mt);
     box.appendChild(m);
     S.cl.forEach(function(s,c){
       var r=el('div','crow');
