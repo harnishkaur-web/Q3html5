@@ -41,15 +41,17 @@
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
 </svg>
 
-<header class="top"><span class="brand"><svg class="ic"><use href="#i-spark"/></svg>SWIFT AI ACADEMY</span><span class="pill"><svg class="ic"><use href="#i-chat"/></svg>Practice bot</span></header>
+<header class="top"><span class="brand"><svg class="ic"><use href="#i-spark"/></svg>SWIFT AI ACADEMY</span><span class="pill"><svg class="ic"><use href="#i-chat"/></svg>Practice bot</span><button type="button" id="mute" class="mute" aria-pressed="false" aria-label="Sound on. Tap to turn off"><svg class="ic"><use href="#i-sound"/></svg></button></header>
 <div class="bar" aria-hidden="true"><i id="fill"></i></div>
 
 <main id="deck">
   <div class="errbar" id="errbar" role="alert">
-    <p><strong>Something went wrong on this page.</strong> Your answers so far are still here. Press Try again. If it does not help, ask your facilitator for the printed drill sheet.</p>
+    <p><strong>Something went wrong.</strong> Your answers are safe. Tap Try again. Still stuck? Ask your facilitator for the printed sheet.</p>
     <button type="button" class="btn sm" id="errRetry">Try again</button>
   </div>
 
@@ -57,7 +59,7 @@
   <section class="slide" id="s1">
     <p class="kicker"><svg class="ic"><use href="#i-zap"/></svg>Practice Bot · 0.5 hrs · Practical</p>
     <h1>Practice Bot: <em>Fabrication and Verification Depth</em></h1>
-    <p class="sub">Practise spotting made-up details in AI replies. Rate the stakes. Choose a check that fits. You get feedback after every example.</p>
+    <p class="sub">Learn to catch made-up facts in AI replies. Get feedback after every example.</p>
     <div class="chips">
       <span class="chip"><svg class="ic"><use href="#i-search"/></svg>Spot it</span>
       <span class="chip"><svg class="ic"><use href="#i-scale"/></svg>Rate it</span>
@@ -105,7 +107,7 @@
   <!-- 2 -->
   <section class="slide" id="s2">
     <h2><span class="badge"><svg class="ic"><use href="#i-list"/></svg></span>What you will do</h2>
-    <p class="sub">You will chat with a practice bot. It shows an AI reply. You decide what is wrong and what to do next.</p>
+    <p class="sub">The bot shows an AI reply. You find what is wrong and choose what to do.</p>
     <div class="bar5" aria-hidden="true">
       <span class="b1" style="flex:3">3</span>
       <span class="b2" style="flex:20">20</span>
@@ -113,26 +115,26 @@
       <span class="b4" style="flex:3">3</span>
     </div>
     <div class="parts">
-      <div class="card"><span class="label"><svg class="ic"><use href="#i-gear"/></svg>Get ready · 3 min · pages 2 to 4</span><p style="margin:0">Learn how the bot works. Choose your lane.</p></div>
-      <div class="card"><span class="label"><svg class="ic"><use href="#i-target"/></svg>Four drills · 20 min · pages 5 to 8</span><p style="margin:0">Each drill has one example and two questions. About 5 minutes each.</p></div>
-      <div class="card"><span class="label"><svg class="ic"><use href="#i-trophy"/></svg>Your results · 4 min · page 9</span><p style="margin:0">See which drills you met. Retry any drill once. Print or copy your practice record.</p></div>
-      <div class="card"><span class="label"><svg class="ic"><use href="#i-pen"/></svg>Reflect · 3 min · page 10</span><p style="margin:0">Answer three short questions.</p></div>
-      <p class="sumline"><svg class="ic"><use href="#i-clock"/></svg> Total: 30 minutes. The bar above shows the minutes for each part, in the same order.</p>
+      <div class="card"><span class="label"><svg class="ic"><use href="#i-gear"/></svg>Get ready · 3 min</span><p style="margin:0">See how the bot works. Pick your lane.</p></div>
+      <div class="card"><span class="label"><svg class="ic"><use href="#i-target"/></svg>Four drills · 20 min</span><p style="margin:0">One example, two questions each. About 5 minutes per drill.</p></div>
+      <div class="card"><span class="label"><svg class="ic"><use href="#i-trophy"/></svg>Your results · 4 min</span><p style="margin:0">See your score. Retry once. Print or copy your record.</p></div>
+      <div class="card"><span class="label"><svg class="ic"><use href="#i-pen"/></svg>Reflect · 3 min</span><p style="margin:0">Think about three short questions.</p></div>
+      <p class="sumline"><svg class="ic"><use href="#i-clock"/></svg> Total: 30 minutes.</p>
     </div>
     <h3><svg class="ic" style="color:var(--amber)"><use href="#i-target"/></svg>The four drills</h3>
     <ol class="steps4">
       <li><span class="badge"><svg class="ic"><use href="#i-search"/></svg></span><b>Drill 1</b><span>Spot the fabrication pattern.</span></li>
-      <li><span class="badge"><svg class="ic"><use href="#i-alert"/></svg></span><b>Drill 2</b><span>Tell fabricated, outdated, disputed and incomplete apart.</span></li>
+      <li><span class="badge"><svg class="ic"><use href="#i-alert"/></svg></span><b>Drill 2</b><span>Made up, old, disputed or incomplete?</span></li>
       <li><span class="badge"><svg class="ic"><use href="#i-scale"/></svg></span><b>Drill 3</b><span>Rate the stakes and match the check.</span></li>
-      <li><span class="badge"><svg class="ic"><use href="#i-file"/></svg></span><b>Drill 4</b><span>Find the weak field in a record. Know when to ask.</span></li>
+      <li><span class="badge"><svg class="ic"><use href="#i-file"/></svg></span><b>Drill 4</b><span>Fix a weak record. Know when to ask.</span></li>
     </ol>
     <h3><svg class="ic" style="color:var(--pink)"><use href="#i-flip"/></svg>Warm-up: four ways AI makes things up</h3>
     <p class="muted">Tap a card to flip it.</p>
     <div class="flips">
-      <button type="button" class="flip" aria-pressed="false"><span class="in"><span class="f"><svg class="ic"><use href="#i-book"/></svg>Invented source<small>Tap to flip</small></span><span class="b"><span><b>Invented source.</b> The AI names a paper, circular or page that does not exist. Ask: can I find it?</span></span></span></button>
-      <button type="button" class="flip" aria-pressed="false"><span class="in"><span class="f"><svg class="ic"><use href="#i-hash"/></svg>Invented figure<small>Tap to flip</small></span><span class="b"><span><b>Invented figure.</b> An exact number that sounds sure but is in no document you hold.</span></span></span></button>
-      <button type="button" class="flip" aria-pressed="false"><span class="in"><span class="f"><svg class="ic"><use href="#i-eye"/></svg>Confident detail<small>Tap to flip</small></span><span class="b"><span><b>Confident detail.</b> A rule about your place that the AI cannot see, said as if it can.</span></span></span></button>
-      <button type="button" class="flip" aria-pressed="false"><span class="in"><span class="f"><svg class="ic"><use href="#i-drift"/></svg>Drift<small>Tap to flip</small></span><span class="b"><span><b>Drift.</b> The reply wanders away from what you asked and hides mistakes in long text.</span></span></span></button>
+      <button type="button" class="flip" aria-pressed="false"><span class="in"><span class="f"><svg class="ic"><use href="#i-book"/></svg>Invented source<small>Tap to flip</small></span><span class="b"><span><b>Invented source.</b> AI names a paper or circular that does not exist. Can you find it?</span></span></span></button>
+      <button type="button" class="flip" aria-pressed="false"><span class="in"><span class="f"><svg class="ic"><use href="#i-hash"/></svg>Invented figure<small>Tap to flip</small></span><span class="b"><span><b>Invented figure.</b> An exact number that is in no document you have.</span></span></span></button>
+      <button type="button" class="flip" aria-pressed="false"><span class="in"><span class="f"><svg class="ic"><use href="#i-eye"/></svg>Confident detail<small>Tap to flip</small></span><span class="b"><span><b>Confident detail.</b> A rule about your college that the AI cannot see.</span></span></span></button>
+      <button type="button" class="flip" aria-pressed="false"><span class="in"><span class="f"><svg class="ic"><use href="#i-drift"/></svg>Drift<small>Tap to flip</small></span><span class="b"><span><b>Drift.</b> The reply goes away from what you asked.</span></span></span></button>
     </div>
   </section>
 
@@ -148,30 +150,30 @@
     <div class="card panel on" data-group="how">
       <h3>Scoring</h3>
       <ul>
-        <li>Each example has two questions. You answer both before you see any feedback.</li>
-        <li>If both answers match, you meet that drill. You also get one line for your practice record.</li>
-        <li>If not, you get a clue. The clue does not give the answer. Then you get a changed example.</li>
-        <li>You get two tries on the drill page. If you still need it, you get one more try from the results page.</li>
-        <li>Mastery means you met all four drills.</li>
+        <li>Each example has two questions. Answer both.</li>
+        <li>Both right? You meet the drill and get a line for your record.</li>
+        <li>Wrong? You get a clue and a new example.</li>
+        <li>You get two tries, plus one more from the results page.</li>
+        <li>Meet all four drills to reach mastery.</li>
       </ul>
     </div>
     <div class="card panel" data-group="how">
       <h3>Your controls</h3>
       <ul>
-        <li><strong>Help:</strong> the bot tells you how to read the example. It never gives the answer.</li>
-        <li><strong>Skip with a reason:</strong> you may skip an example and say why. A skip is not a failure. It does not count as met.</li>
-        <li><strong>Try another example:</strong> once you meet a drill, you may practise more. These extras do not change your result.</li>
+        <li><strong>Help:</strong> tells you how to read the example. No answer given.</li>
+        <li><strong>Skip:</strong> give a reason and move on. It does not count as met.</li>
+        <li><strong>Extra example:</strong> practise more after you meet a drill. No effect on your result.</li>
       </ul>
     </div>
     <div class="card panel" data-group="how">
       <h3>When the bot pauses</h3>
       <ul>
-        <li><strong>No activity for 2 minutes:</strong> the bot asks if you are still there. Your answers stay on the page.</li>
-        <li><strong>Something goes wrong:</strong> a message appears with a Try again button. If it does not help, ask your facilitator for the printed drill sheet.</li>
-        <li><strong>Your work is not saved.</strong> If you close the page, you start again.</li>
+        <li><strong>No activity for 2 minutes:</strong> the bot asks if you are there. Your answers stay.</li>
+        <li><strong>Error:</strong> tap Try again. Still stuck? Ask your facilitator for the printed sheet.</li>
+        <li><strong>Not saved.</strong> If you close the page, you start again.</li>
       </ul>
     </div>
-    <div class="warn"><svg class="ic"><use href="#i-alert"/></svg><p><strong>An AI reply is never a source.</strong> It can sound sure and still be wrong. You will practise checking it against a real document.</p></div>
+    <div class="warn"><svg class="ic"><use href="#i-alert"/></svg><p><strong>An AI reply is never a source.</strong> It can sound sure and still be wrong. Always check with a real document.</p></div>
 
     <div class="qc" data-ans="0">
       <span class="label"><svg class="ic"><use href="#i-zap"/></svg>Quick check · not scored</span>
@@ -188,15 +190,15 @@
   <!-- 4 -->
   <section class="slide" id="s4" data-gate="start">
     <h2><span class="badge"><svg class="ic"><use href="#i-user"/></svg></span>Before you start</h2>
-    <p class="sub">Choose your lane. Only the setting of the examples changes. The skill is the same.</p>
+    <p class="sub">Pick your lane. Only the examples change. The skill is the same.</p>
     <div class="lane" id="laneBox" role="group" aria-label="Choose your lane">
       <button type="button" data-lane="iti" aria-pressed="true"><span class="badge"><svg class="ic"><use href="#i-wrench"/></svg></span><span><b>ITI trade</b><span>Workshop notes, manuals and notices.</span></span></button>
       <button type="button" data-lane="he" aria-pressed="false"><span class="badge"><svg class="ic"><use href="#i-cap"/></svg></span><span><b>First-year higher education</b><span>Project briefs, syllabus and campus notices.</span></span></button>
     </div>
     <p class="muted" id="laneNote"></p>
     <h3><svg class="ic" style="color:var(--green)"><use href="#i-lock"/></svg>Safe use</h3>
-    <label class="cb static"><input type="checkbox" id="consent"><span>I will use only these fictional examples. When I use an AI tool, I will not type my name, ID number, Aadhaar, PAN, bank details or any real record.</span></label>
-    <div class="warn"><svg class="ic"><use href="#i-shield"/></svg><p><strong>If the stakes are high, stop and ask a qualified or authorised person.</strong> This bot does not give medical, legal, money, electrical or structural advice.</p></div>
+    <label class="cb static"><input type="checkbox" id="consent"><span>I will use only these made-up examples. I will never type my name, ID, Aadhaar, PAN, bank details or any real record in an AI tool.</span></label>
+    <div class="warn"><svg class="ic"><use href="#i-shield"/></svg><p><strong>High stakes? Stop and ask a qualified person.</strong> This bot gives no medical, legal, money, electrical or building advice.</p></div>
     <p class="gatemsg" id="gate4" role="status"></p>
   </section>
 
@@ -237,7 +239,7 @@
   <section class="slide ev" id="sEvidence">
     <p class="printhead">Swift AI Academy · AAI-E-MC3-S01-BOT01 · Practice Bot: Fabrication and Verification Depth · PC 1.1 to 1.5, PC 2.1 to 2.5</p>
     <h2><span class="badge"><svg class="ic"><use href="#i-trophy"/></svg></span>Your results</h2>
-    <p class="sub noprint">You can retry an unmet drill once, with a changed example. Print this page or copy it for your facilitator.</p>
+    <p class="sub noprint">Retry any unmet drill once. Print this page or copy it for your facilitator.</p>
     <div id="resBox"></div>
     <div class="noprint" style="margin-top:1rem;display:flex;gap:.6rem;flex-wrap:wrap">
       <button type="button" class="btn primary" id="printBtn"><svg class="ic"><use href="#i-print"/></svg>Print the results</button>
@@ -249,21 +251,20 @@
   <!-- 10 -->
   <section class="slide" id="s10" data-last="1">
     <h2><span class="badge"><svg class="ic"><use href="#i-pen"/></svg></span>Reflect and remember</h2>
-    <p class="sub">Think for one minute on each question. You do not need to write. Nothing here is saved.</p>
+    <p class="sub">Think for one minute on each. Writing is optional. Nothing is saved.</p>
     <div class="card"><span class="label"><svg class="ic"><use href="#i-search"/></svg>Question 1</span><p style="margin:0 0 .5rem">Which fabrication pattern would you miss most easily? Why?</p><textarea aria-label="Question 1" rows="2"></textarea></div>
     <div class="card"><span class="label"><svg class="ic"><use href="#i-scale"/></svg>Question 2</span><p style="margin:0 0 .5rem">Think of one task you do with an AI tool. How high are the stakes? What check fits?</p><textarea aria-label="Question 2" rows="2"></textarea></div>
     <div class="card"><span class="label"><svg class="ic"><use href="#i-user"/></svg>Question 3</span><p style="margin:0 0 .5rem">Who is the named person you would ask when a source is silent?</p><textarea aria-label="Question 3" rows="2"></textarea></div>
     <h3><svg class="ic" style="color:var(--amber)"><use href="#i-bulb"/></svg>Five things to remember</h3>
     <ol class="recap">
-      <li>Confident words and a clean look are not proof.</li>
-      <li>Name the problem. Fabricated, outdated, disputed and incomplete need different fixes.</li>
-      <li>Match the depth of your check to the harm a mistake can cause.</li>
+      <li>Sounding sure is not proof.</li>
+      <li>Name the problem: made up, old, disputed or incomplete.</li>
+      <li>More harm if wrong means more checking.</li>
       <li>An AI reply is never a source. Name the real document.</li>
-      <li>If the source is silent or sources disagree, ask the owner of the rule.</li>
+      <li>Source silent or sources disagree? Ask the rule owner.</li>
     </ol>
-    <p class="srcnote">All examples in this bot are fictional. No real learner, employer or institution is described.<br>
-      Schema code: AAI-E-MC3-S01-BOT01. Section 3.1 Fabrication and Verification Depth.<br>
-      Mapped criteria: PC 1.1 to 1.5, PC 2.1 to 2.5. Language: English.</p>
+    <p class="srcnote">All examples are made up. No real learner or institution is described.<br>
+      AAI-E-MC3-S01-BOT01 · PC 1.1 to 1.5, PC 2.1 to 2.5 · English</p>
   </section>
 
 </main>
